@@ -154,7 +154,8 @@ footer .flinks a:hover{color:var(--white)}
 .hero .note{animation:rise .7s .32s cubic-bezier(.2,.7,.2,1) both}
 .hero .chips{animation:rise .7s .4s cubic-bezier(.2,.7,.2,1) both}
 @media(max-width:719px){
- .stickycta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;gap:10px;align-items:center;justify-content:space-between;background:rgba(17,26,46,.92);backdrop-filter:blur(12px);border:1px solid var(--softline);border-radius:16px;padding:11px 12px 11px 18px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+ .stickycta{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;gap:10px;align-items:center;justify-content:space-between;background:rgba(17,26,46,.92);backdrop-filter:blur(12px);border:1px solid var(--softline);border-radius:16px;padding:11px 12px 11px 18px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+ .stickycta.show{display:flex}
  .stickycta span{font-size:.85rem;color:var(--muted)}
  .stickycta span b{color:var(--white)}
  .stickycta .btn{padding:11px 18px;font-size:.9rem;box-shadow:none;white-space:nowrap}
@@ -271,7 +272,7 @@ footer .flinks a:hover{color:var(--white)}
    <li>Weekly refresh on cars that haven&apos;t sold</li>
   </ul>
   <p class="fine">First car free — try it on one car before you subscribe. Monthly billing, no contract.</p>
-  <a class="btn" href="mailto:collinpatterson694@gmail.com?subject=Dealer%20plan">Email us to start</a>
+  <a class="btn" href="mailto:readycurb@gmail.com?subject=Dealer%20plan">Email us to start</a>
  </div>
  <p class="fine">Or DM us on Instagram <a href="https://www.instagram.com/curb_ready/" target="_blank" rel="noopener">@curb_ready</a>.</p>
 </div></section>
@@ -299,7 +300,7 @@ footer .flinks a:hover{color:var(--white)}
  <h2>Ready to sell?</h2>
  <p class="lead">Two minutes to book. We take it from there.</p>
  <a class="btn" href="order.html">Get started</a>
- <span class="mail">or email <a href="mailto:collinpatterson694@gmail.com">collinpatterson694@gmail.com</a> &middot; DM us on Instagram <a href="https://www.instagram.com/curb_ready/" target="_blank" rel="noopener">@curb_ready</a></span>
+ <span class="mail">or email <a href="mailto:readycurb@gmail.com">readycurb@gmail.com</a> &middot; DM us on Instagram <a href="https://www.instagram.com/curb_ready/" target="_blank" rel="noopener">@curb_ready</a></span>
 </div></section>
 
 <section id="included"><div class="wrap">
@@ -365,5 +366,18 @@ footer .flinks a:hover{color:var(--white)}
  <span style="max-width:420px">No guarantee of sale. We handle your listing, buyers and negotiation &mdash; the final price is always yours to approve. Your details are only used to run your sale: never sold, never shared beyond your listing.</span>
 </div></footer>
 <div class="stickycta"><span><b>$40 flat.</b> No commission.</span><a class="btn" href="order.html">Get started</a></div>
+<script>
+/* --- sticky CTA: stay hidden while the hero (with its own CTAs) is on screen --- */
+(function(){
+  var bar=document.querySelector('.stickycta');
+  var hero=document.querySelector('.hero');
+  if(!bar||!hero){return;}
+  if(!('IntersectionObserver' in window)){bar.classList.add('show');return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){bar.classList.toggle('show',!en.isIntersecting);});
+  },{rootMargin:'0px 0px -10% 0px'});
+  io.observe(hero);
+})();
+</script>
 </body>
 </html>

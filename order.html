@@ -134,8 +134,8 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 .withinrow input:focus{border-color:var(--accent)}
 .withinrow input:disabled{opacity:.4}
 .filebox{border:1px dashed #35507e;border-radius:var(--r-md);padding:22px;text-align:center;background:var(--bg2)}
-.filebox input{width:100%;color:var(--muted);font-family:inherit;font-size:.92rem}
-.filebox input::file-selector-button{background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--ink);font-weight:800;border:0;border-radius:10px;padding:11px 18px;margin-right:12px;cursor:pointer;font-family:inherit;font-size:.92rem}
+.filebox input{display:block;width:100%;color:var(--muted);font-family:inherit;font-size:.92rem}
+.filebox input::file-selector-button{display:block;background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--ink);font-weight:800;border:0;border-radius:10px;padding:11px 18px;margin:0 0 10px;cursor:pointer;font-family:inherit;font-size:.92rem}
 .filelist{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:left}
 .filelist div{padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .filelist .over{color:#ff7a7a;font-weight:600}
@@ -197,13 +197,16 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 <section id="step-2"><div class="wrap">
  <div class="stepnum">2</div>
  <h2>Pay with Zelle</h2>
- <p class="lead">Send your payment to our Zelle. Put your name in the Zelle note so we can match it to your order.</p>
+ <p class="lead">Send your payment to our Zelle. Put your order number in the Zelle note so we can match the payment to your order.</p>
  <div class="zellebox">
   <div class="kicker" style="margin-bottom:0;justify-content:center">Zelle</div>
   <div class="num" id="zelle-num">713-351-9285</div>
   <p class="hint" id="pay-hint">Amount: <b style="color:var(--white)">$40</b> (Basic, paid in full).</p>
+  <p class="hint" style="margin-bottom:4px">Your order number — put this in the Zelle note:</p>
+  <div class="num" style="font-size:1.6rem;margin:0 0 14px" id="ord-num-zelle">CR-······</div>
   <div class="copyrow">
    <button type="button" class="btn" id="copy-zelle">Copy Zelle number</button>
+   <button type="button" class="btn ghost copy-ord-btn">Copy order number</button>
   </div>
   <p class="fine">Paying by card instead? Card payment link is coming soon — Zelle is the fastest way today.</p>
  </div>
@@ -332,6 +335,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     document.getElementById('ord-num').textContent=ord;
     document.getElementById('ord-num-2').textContent=ord;
     document.getElementById('ord-num-3').textContent=ord;
+    var oz=document.getElementById('ord-num-zelle'); if(oz){oz.textContent=ord;}
     document.getElementById('ord-pkg').textContent=pkg+' — $'+amt;
     document.getElementById('pay-hint').innerHTML = pkg==='Basic'
       ? 'Amount: <b style="color:var(--white)">$40</b> (Basic, paid in full).'
@@ -358,11 +362,14 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     function done(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy Zelle number';},1800);}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('7133519285').then(done,done);}else{done();}
   });
-  document.getElementById('copy-ord').addEventListener('click',function(){
-    var btn=this;
-    function done(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy order number';},1800);}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ord).then(done,done);}else{done();}
-  });
+  function bindCopyOrd(btn){
+    btn.addEventListener('click',function(){
+      function done(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy order number';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ord).then(done,done);}else{done();}
+    });
+  }
+  bindCopyOrd(document.getElementById('copy-ord'));
+  document.querySelectorAll('.copy-ord-btn').forEach(function(b){bindCopyOrd(b);});
   document.getElementById('new-ord').addEventListener('click',function(e){
     e.preventDefault();
     try{localStorage.removeItem('cr-ord');}catch(err){}

@@ -85,8 +85,8 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 .check b{color:var(--white);font-weight:600}
 .check .sub{display:block;color:var(--muted);font-size:.88rem}
 .filebox{border:1px dashed #35507e;border-radius:var(--r-md);padding:22px;text-align:center;background:var(--bg2)}
-.filebox input{width:100%;color:var(--muted);font-family:inherit;font-size:.92rem}
-.filebox input::file-selector-button{background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--ink);font-weight:800;border:0;border-radius:10px;padding:11px 18px;margin-right:12px;cursor:pointer;font-family:inherit;font-size:.92rem}
+.filebox input{display:block;width:100%;color:var(--muted);font-family:inherit;font-size:.92rem}
+.filebox input::file-selector-button{display:block;background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--ink);font-weight:800;border:0;border-radius:10px;padding:11px 18px;margin:0 0 10px;cursor:pointer;font-family:inherit;font-size:.92rem}
 .filelist{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:left}
 .filelist div{padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .filelist .over{color:#ff7a7a;font-weight:600}
@@ -119,6 +119,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 .gatecard input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,176,32,.18)}
 .gatecard .btn{width:100%;text-align:center}
 .gateerr{display:none;color:#ffb3b3;font-size:.9rem;margin-bottom:12px}
+.gatecard .gatelink{display:block;text-align:center;margin-top:16px;font-size:.88rem;color:var(--muted)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero .kicker{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 .hero h1{animation:rise .7s .08s cubic-bezier(.2,.7,.2,1) both}
@@ -239,8 +240,9 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
   <h2 id="gate-title">Enter your email to submit a car</h2>
   <p>To keep spam listings out, we ask for your email first. We don&apos;t store it or send you ads — it stays in your browser, fills in your submissions, and lets you pull them up later.</p>
   <div class="gateerr" id="gate-err">That doesn&apos;t look like an email — try again.</div>
-  <input type="email" id="gate-email" placeholder="you@email.com" autocomplete="email">
+  <input type="email" id="gate-email" placeholder="you@email.com" autocomplete="email" aria-label="Email address">
   <button type="button" class="btn" id="gate-go">Continue</button>
+  <a href="./" class="gatelink" id="gate-browse">Just looking? Browse the homepage</a>
  </div>
 </div>
 
@@ -280,8 +282,25 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     whoamiEmail.textContent=em;
     emailField.value=em;
   }
-  function openGate(){gate.classList.add('open');setTimeout(function(){gateEmail.focus();},50);}
-  function closeGate(){gate.classList.remove('open');}
+  // page behind the gate: inert + hidden from AT, body scroll locked, while open
+  var pageEls=Array.prototype.slice.call(document.body.children).filter(function(el){return el!==gate;});
+  function setPageInert(on){
+    pageEls.forEach(function(el){
+      if(on){el.setAttribute('inert','');el.setAttribute('aria-hidden','true');}
+      else{el.removeAttribute('inert');el.removeAttribute('aria-hidden');}
+    });
+    document.body.style.overflow=on?'hidden':'';
+  }
+  function openGate(){gate.classList.add('open');setPageInert(true);setTimeout(function(){gateEmail.focus();},50);}
+  function closeGate(){gate.classList.remove('open');setPageInert(false);}
+  // focus trap: Tab cycles only within the gate (email, Continue, browse link)
+  gate.addEventListener('keydown',function(e){
+    if(e.key!=='Tab')return;
+    var f=[gateEmail,document.getElementById('gate-go'),document.getElementById('gate-browse')];
+    var first=f[0], last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
   var savedEmail=read(EMAIL_KEY);
   if(savedEmail && validEmail(savedEmail)){applyEmail(savedEmail);}
   else{openGate();}
@@ -292,6 +311,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     store(EMAIL_KEY,em);
     applyEmail(em);
     closeGate();
+    emailField.focus();
   }
   document.getElementById('gate-go').addEventListener('click',saveGateEmail);
   gateEmail.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();saveGateEmail();}});
@@ -342,9 +362,9 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     if(last){document.getElementById('ok-ref').textContent=last.ref;}
     ok.style.display='block';
     form.style.display='none';
+    renderMine();
     document.getElementById('mine').style.display='none';
     ok.scrollIntoView({behavior:'smooth',block:'center'});
-    renderMine();
   }
   document.getElementById('another-car').addEventListener('click',function(){
     location.href='submit.html';
