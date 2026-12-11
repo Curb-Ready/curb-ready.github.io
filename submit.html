@@ -11,38 +11,60 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='800' fill='%23ffb020' text-anchor='middle'%3ECR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070b14;--bg2:#0d1424;--card:#111a2e;--line:#1f2b45;--white:#f5f7fb;--muted:#9aa6bf;--accent:#ffb020;}
+:root{
+  --bg:#070b14; --bg2:#0b1220; --card:#0f1930; --card2:#0d1526;
+  --line:rgba(148,163,184,.16); --line2:rgba(148,163,184,.30);
+  --white:#f5f7fb; --muted:#9aa6bf; --muted2:#7c89a6;
+  --accent:#ffb020; --accent2:#ffc53d; --ink:#0a0d14;
+  --soft:rgba(255,176,32,.12); --softline:rgba(255,176,32,.35);
+  --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --sh-card:0 1px 0 rgba(255,255,255,.05) inset,0 24px 60px rgba(0,0,0,.40);
+  --sh-btn:0 10px 30px rgba(255,176,32,.28);
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--accent)}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-section{padding:52px 0;border-top:1px solid var(--line)}
-h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
-h2{font-size:clamp(1.5rem,5vw,2rem);font-weight:800;margin-bottom:8px}
-.kicker{color:var(--accent);font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
-.lead{color:var(--muted);max-width:620px;margin-bottom:28px}
-.btn{display:inline-block;background:var(--accent);color:#0a0d14;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:12px;transition:transform .15s,box-shadow .15s;box-shadow:0 8px 30px rgba(255,176,32,.25);border:0;cursor:pointer;font-size:1rem;font-family:inherit}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(255,176,32,.38)}
-.btn.ghost{background:transparent;color:var(--white);border:1px solid var(--line);box-shadow:none}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h1,h2,h3{line-height:1.12;letter-spacing:-.025em;font-weight:800}
+h2{font-size:clamp(1.55rem,4.5vw,2rem);margin-bottom:10px}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--accent);border-radius:2px;flex:none}
+.lead{color:var(--muted);max-width:640px;margin-bottom:30px;font-size:1.03rem}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--ink);font-weight:800;text-decoration:none;padding:15px 28px;border-radius:13px;transition:transform .18s,box-shadow .18s;box-shadow:var(--sh-btn);border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(255,176,32,.38)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:rgba(255,255,255,.03);color:var(--white);border:1px solid var(--line2);box-shadow:none}
+.btn.ghost:hover{border-color:var(--accent);box-shadow:none}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
-nav{position:sticky;top:0;z-index:10;background:rgba(7,11,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-weight:800;font-size:1.1rem;color:var(--white);text-decoration:none;letter-spacing:-.01em}
+nav{position:sticky;top:0;z-index:10;background:rgba(7,11,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.15rem;color:var(--white);text-decoration:none;letter-spacing:-.02em}
 .logo span{color:var(--accent)}
-.hero{padding:64px 0 20px;text-align:left}
-.hero h1{font-size:clamp(2rem,7vw,3rem);font-weight:800;margin-bottom:12px}
-.hero p{color:var(--muted);max-width:560px}
-.fine{color:var(--muted);font-size:.85rem;margin-top:14px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}
+nav .links{display:flex;gap:22px}
+nav .links a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500}
+nav .links a:hover{color:var(--white)}
+nav .links a.active{color:var(--accent);font-weight:600}
+nav .btn{padding:10px 18px;font-size:.88rem;box-shadow:none}
+.hero{padding:72px 0 24px;text-align:left}
+.hero h1{font-size:clamp(2.2rem,6.5vw,3.1rem);letter-spacing:-.03em;line-height:1.05;margin-bottom:14px}
+.hero p{color:var(--muted);max-width:580px;font-size:1.08rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:.87rem;font-weight:600;color:var(--white);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.chip i{font-style:normal;color:var(--accent);font-weight:800}
+.fine{color:var(--muted);font-size:.85rem;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.85rem}
 footer .wrap{display:flex;flex-direction:column;gap:6px}
 @media(min-width:720px){footer .wrap{flex-direction:row;justify-content:space-between}}
 /* --- submission form --- */
-.submitform{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
-.submitform h3{font-size:1.05rem;margin:26px 0 14px}
+.submitform{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;box-shadow:var(--sh-card)}
+.submitform h3{font-size:1.08rem;margin:28px 0 14px;display:flex;align-items:center;gap:10px}
 .submitform h3:first-child{margin-top:0}
+.submitform h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 0 3px var(--soft)}
 .frow{display:grid;gap:14px;margin-bottom:14px}
 @media(min-width:640px){.frow.two{grid-template-columns:1fr 1fr}.frow.three{grid-template-columns:1fr 1fr 1fr}}
 .field label{display:block;font-size:.85rem;font-weight:600;color:var(--white);margin-bottom:6px}
@@ -50,67 +72,89 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 .field .hint{font-weight:400;color:var(--muted)}
 .field input,.field textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--white);font-family:inherit;font-size:1rem;padding:13px 14px;outline:none;transition:border-color .15s,box-shadow .15s}
 .field textarea{min-height:96px;resize:vertical}
-.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,176,32,.18)}
 .field input[type="number"]{appearance:textfield;-moz-appearance:textfield}
 .field input[type="number"]::-webkit-outer-spin-button,.field input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .inputwrap{position:relative}
 .inputwrap .cur{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
 .inputwrap input{padding-left:30px}
-.prefbox{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg2)}
-.check{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:.95rem}
+.prefbox{border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px;background:var(--bg2)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:.95rem}
 .check:last-child{border-bottom:0}
 .check input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--accent);cursor:pointer}
 .check b{color:var(--white);font-weight:600}
 .check .sub{display:block;color:var(--muted);font-size:.88rem}
-.filebox{border:1px dashed #35507e;border-radius:14px;padding:20px;text-align:center;background:var(--bg2)}
+.filebox{border:1px dashed #35507e;border-radius:var(--r-md);padding:22px;text-align:center;background:var(--bg2)}
 .filebox input{width:100%;color:var(--muted);font-family:inherit;font-size:.92rem}
-.filebox input::file-selector-button{background:var(--accent);color:#0a0d14;font-weight:800;border:0;border-radius:10px;padding:11px 18px;margin-right:12px;cursor:pointer;font-family:inherit;font-size:.92rem}
+.filebox input::file-selector-button{background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--ink);font-weight:800;border:0;border-radius:10px;padding:11px 18px;margin-right:12px;cursor:pointer;font-family:inherit;font-size:.92rem}
 .filelist{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:left}
 .filelist div{padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .filelist .over{color:#ff7a7a;font-weight:600}
 .formerr{display:none;background:rgba(255,122,122,.1);border:1px solid rgba(255,122,122,.4);color:#ffb3b3;border-radius:12px;padding:13px 16px;font-size:.93rem;margin-bottom:16px}
-.formok{display:none;background:linear-gradient(180deg,var(--bg2),var(--card));border:1px dashed #35507e;border-radius:18px;padding:28px;text-align:center}
-.formok .ord{font-size:clamp(1.8rem,7vw,2.4rem);font-weight:800;letter-spacing:.06em;color:var(--accent);margin:6px 0}
+.formok{display:none;background:linear-gradient(180deg,var(--bg2),var(--card));border:1px dashed #35507e;border-radius:var(--r-lg);padding:30px 26px;text-align:center}
+.formok .ord{font-size:clamp(1.8rem,7vw,2.4rem);font-weight:800;letter-spacing:.06em;color:var(--accent);margin:8px 0}
 .formok p{color:var(--muted);max-width:480px;margin:0 auto}
-.whoami{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:6px}
-.whoami .lbl{color:var(--muted);font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.whoami{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:6px}
+.whoami .lbl{color:var(--muted);font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .whoami .val{font-weight:700;color:var(--white)}
 .whoami a{font-size:.88rem}
 /* --- my submissions --- */
-.mine{margin-top:22px}
+.mine{margin-top:24px}
 .mine h3{font-size:1rem;margin-bottom:10px}
 .mine table{width:100%;border-collapse:collapse;font-size:.93rem}
-.mine td,.mine th{padding:9px 0;border-bottom:1px solid var(--line);text-align:left}
+.mine td,.mine th{padding:10px 0;border-bottom:1px solid var(--line);text-align:left}
+.mine th{color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.mine tr:last-child td{border-bottom:0}
 .mine td:last-child,.mine th:last-child{text-align:right;white-space:nowrap}
 .mine .ref{color:var(--accent);font-weight:700}
 /* --- email gate popup --- */
-.gate{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(4,7,14,.82);backdrop-filter:blur(4px);padding:20px}
+.gate{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(4,7,14,.84);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:20px}
 .gate.open{display:flex}
-.gatecard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;max-width:440px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.6)}
-.gatecard h2{font-size:1.35rem;margin-bottom:8px}
-.gatecard p{color:var(--muted);font-size:.95rem;margin-bottom:18px}
-.gatecard input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--white);font-family:inherit;font-size:1rem;padding:13px 14px;outline:none;margin-bottom:14px}
-.gatecard input:focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.gatecard{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)),var(--card);border:1px solid var(--line2);border-radius:var(--r-lg);padding:32px 28px;max-width:460px;width:100%;box-shadow:0 32px 80px rgba(0,0,0,.65);animation:pop .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.gatecard .gicon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:800;font-size:1.2rem;margin-bottom:16px;box-shadow:0 0 0 1px var(--softline)}
+.gatecard h2{font-size:1.4rem;margin-bottom:10px}
+.gatecard p{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+.gatecard input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--white);font-family:inherit;font-size:1rem;padding:13px 14px;outline:none;margin-bottom:14px;transition:border-color .15s,box-shadow .15s}
+.gatecard input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,176,32,.18)}
 .gatecard .btn{width:100%;text-align:center}
 .gateerr{display:none;color:#ffb3b3;font-size:.9rem;margin-bottom:12px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .kicker{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation:rise .7s .08s cubic-bezier(.2,.7,.2,1) both}
+.hero p{animation:rise .7s .16s cubic-bezier(.2,.7,.2,1) both}
+.hero .chips{animation:rise .7s .24s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:719px){
+ nav .links{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
  <a class="logo" href="./">Curb<span>Ready</span></a>
- <a class="btn" style="padding:9px 16px;font-size:.88rem;box-shadow:none" href="./#pricing">Pricing</a>
+ <div class="links"><a href="./#pricing">Pricing</a><a href="submit.html" class="active">Submit a car</a></div>
+ <a class="btn" style="padding:10px 18px;font-size:.88rem;box-shadow:none" href="order.html">Book a listing</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
  <div class="kicker">Submit a car</div>
  <h1>One car, one form.</h1>
  <p>Photos and details in one go — no payment needed here. Send one form per car and we&apos;ll handle the listing, the buyers and the negotiation. We&apos;ll text or email you to confirm it&apos;s in.</p>
+ <div class="chips">
+  <span class="chip"><i>&#10003;</i> No payment here</span>
+  <span class="chip"><i>&#10003;</i> One car per form</span>
+  <span class="chip"><i>&#10003;</i> We confirm by text or email</span>
+ </div>
 </div></header>
 
 <section><div class="wrap">
 
  <div class="formok" id="form-ok">
-  <div class="kicker" style="margin-bottom:0">Car received</div>
+  <div class="kicker" style="margin-bottom:0;justify-content:center">Car received</div>
   <div class="ord" id="ok-ref">SB-······</div>
   <p>Thanks — we got your car details and photos. We&apos;ll text or email you to confirm and get your listing started.</p>
   <p style="margin-top:10px">Got another car? Send it below — one form per car.</p>
@@ -191,6 +235,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
  <div class="gatecard">
+  <div class="gicon">&#9993;</div>
   <h2 id="gate-title">Enter your email to submit a car</h2>
   <p>To keep spam listings out, we ask for your email first. We don&apos;t store it or send you ads — it stays in your browser, fills in your submissions, and lets you pull them up later.</p>
   <div class="gateerr" id="gate-err">That doesn&apos;t look like an email — try again.</div>
