@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Curb Ready | Too busy to sell your car? We handle the whole sale</title>
-<meta name="description" content="Too busy to sell your car? Send a few phone photos and details. Curb Ready handles the whole sale: edited photos, the written ad, buyer messages and negotiation. From $40.">
+<title>Curb Ready | Sell your car without answering buyers all day</title>
+<meta name="description" content="Send phone photos of your car. Curb Ready edits them, writes and posts the listing, answers buyers, screens lowballs and negotiates offers. You approve the price and meet the buyer once. $40 or $60 flat, no commission. Dealers: $200/month, first car free.">
 <link rel="canonical" href="https://curb-ready.github.io/">
 <meta name="p:domain_verify" content="99450f641620b26217f78b33d0e9690d">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://curb-ready.github.io/">
-<meta property="og:title" content="Curb Ready | We handle the whole car sale">
-<meta property="og:description" content="Send phone photos and a few details. We handle the photos, the ad, the buyers and the negotiation. From $40.">
+<meta property="og:title" content="Curb Ready | Your car sells. Your phone stays quiet.">
+<meta property="og:description" content="We edit the photos, write the ad, answer the buyers and negotiate. You approve every price. $40/$60 flat, no commission. Dealers $200/month, first car free.">
 <meta property="og:image" content="https://curb-ready.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://curb-ready.github.io/og.png">
@@ -145,6 +145,39 @@ footer .wrap{display:flex;flex-direction:column;gap:14px}
 footer .flinks{display:flex;flex-wrap:wrap;gap:8px 22px}
 footer .flinks a{color:var(--muted);text-decoration:none;font-weight:500}
 footer .flinks a:hover{color:var(--white)}
+
+/* --- value / comparison / phone mock --- */
+.hero-grid{display:grid;gap:40px;align-items:center}
+.phone{background:linear-gradient(180deg,#111c33,#0a1120);border:1px solid var(--line2);border-radius:28px;padding:18px;box-shadow:0 30px 70px rgba(0,0,0,.5);max-width:400px;width:100%;margin:0 auto;transform:rotate(1.2deg)}
+.phone .phead{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:.92rem}
+.phone .phead span{color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.msg{border-radius:14px;padding:11px 14px;margin-top:12px;font-size:.9rem;line-height:1.45}
+.msg.them{background:rgba(255,255,255,.06);color:var(--muted);margin-right:36px}
+.msg.them s{text-decoration-color:rgba(255,90,90,.75);text-decoration-thickness:2px}
+.msg.us{background:var(--soft);border:1px solid var(--softline);margin-left:36px}
+.msg.offer{background:rgba(255,176,32,.16);border:1px solid var(--accent);margin-left:0;margin-right:0;font-weight:600}
+.msg small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+.phone .pnote{color:var(--muted2);font-size:.75rem;text-align:center;margin-top:14px}
+.compare{display:grid;gap:18px}
+.compare .card h3{margin-bottom:14px}
+.compare ul{list-style:none}
+.compare li{padding:7px 0 7px 28px;position:relative;color:var(--muted);font-size:.95rem}
+.compare li::before{position:absolute;left:2px;font-weight:800}
+.compare .diy li::before{content:"\00d7";color:#ff7a7a}
+.compare .us li{color:var(--white)}
+.compare .us li::before{content:"\2713";color:var(--accent)}
+.compare .us{border-color:var(--softline);box-shadow:0 0 0 1px var(--accent),0 24px 60px rgba(255,176,32,.12)}
+.math{display:grid;gap:14px;margin-top:22px}
+.math div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.math b{display:block;font-size:1.55rem;letter-spacing:-.02em;color:var(--accent)}
+.math span{color:var(--muted);font-size:.9rem}
+.youdo{display:grid;gap:18px;margin-top:22px}
+.youdo .card{padding:22px 24px}
+.youdo h3{color:var(--accent);margin-bottom:10px}
+.youdo p{color:var(--muted);font-size:.95rem}
+.dealer-math{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+.dealer-math span{background:var(--soft);border:1px solid var(--softline);border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:600}
+@media(min-width:920px){.hero-grid{grid-template-columns:1.15fr .85fr}.compare{grid-template-columns:1fr 1fr}.math{grid-template-columns:repeat(3,1fr)}.youdo{grid-template-columns:1fr 1fr}}
 /* --- motion --- */
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .hero .kicker{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
@@ -187,46 +220,57 @@ footer .flinks a:hover{color:var(--white)}
  <a class="btn" href="order.html">Get started</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
- <div class="kicker">Sell your car without the hassle</div>
- <h1>Selling your car? <em>We handle the sale.</em></h1>
- <p>Phone photos in, sold car out. We edit the photos, write the ad, answer the buyers and negotiate the offers. You approve every price — and meet the buyer exactly once.</p>
- <div class="ctas"><a class="btn" href="#pricing">Pick a package</a><a class="btn ghost" href="submit.html">Submit a car free</a></div>
- <div class="note">From $40 &middot; Flat fee, no commission &middot; Houston-based, serving sellers anywhere in the U.S.<br><a href="submit.html">Selling under a side deal or pay-after-sale? Submit your car free &rarr;</a></div>
+<header class="hero" id="top"><div class="wrap"><div class="hero-grid">
+<div>
+ <div class="kicker">Houston based &middot; remote anywhere in the U.S.</div>
+ <h1>Your car sells. <em>Your phone stays quiet.</em></h1>
+ <p>Send us phone photos of your car. We edit them, write the listing, post it, answer every buyer, screen the lowballs and negotiate the offers. You approve the price, then meet the buyer once to hand over the keys.</p>
+ <div class="ctas"><a class="btn" href="#pricing">Sell my car for $40</a><a class="btn ghost" href="#dealers">I sell cars every week</a></div>
+ <div class="note">$40 Basic or $60 Premium, one time. No commission, ever. Dealers and flippers: $200/month, first car free.<br><a href="submit.html">Already have a side deal with us? Submit your car free &rarr;</a></div>
  <div class="chips">
-  <span class="chip"><i>&#10003;</i> No commission</span>
+  <span class="chip"><i>&#10003;</i> You keep the car, keys and title</span>
   <span class="chip"><i>&#10003;</i> You approve every price</span>
-  <span class="chip"><i>&#10003;</i> Plates blurred</span>
-  <span class="chip"><i>&#10003;</i> VIN never posted</span>
+  <span class="chip"><i>&#10003;</i> Plates blurred, VIN never posted</span>
  </div>
-</div></header>
+</div>
+<div class="phone" role="img" aria-label="Illustration of buyer messages Curb Ready handles for you, ending with an offer sent to you for approval">
+ <div class="phead">Your listing <span>We handle this part</span></div>
+ <div class="msg them"><s>is this still available??</s></div>
+ <div class="msg them"><s>I'll give you half. Cash today.</s></div>
+ <div class="msg them"><s>Can you hold it till next month?</s></div>
+ <div class="msg us">Serious buyer asked about service records. We sent what you gave us and kept the conversation moving.</div>
+ <div class="msg offer">Offer ready for your approval<small>Nothing is accepted until you say yes.</small></div>
+ <div class="pnote">Illustration. The point is simple: these messages land with us, not you.</div>
+</div>
+</div></div></header>
 
 <section id="pricing"><div class="wrap">
  <div class="sec-head">
  <div class="kicker">Pricing</div>
- <h2>One flat fee. No commission.</h2>
- <p class="lead">You keep every dollar of your sale.</p>
+ <h2>Pay for the work. Keep the sale.</h2>
+ <p class="lead">A percentage commission grows with your car. Our fee does not. Pick one car at a time, or put every car you list on the dealer plan.</p>
  </div>
  <div class="grid prices">
   <div class="card price">
-   <h3>Basic</h3><div class="amt">$40</div><div class="sub">We run your whole sale. You just meet the buyer.</div>
+   <h3>Basic</h3><div class="amt">$40</div><div class="sub">For one car, handled start to handoff.</div>
    <ul>
-    <li>Up to 12 edited photos</li>
-    <li>Listing written &amp; posted for you</li>
-    <li>Buyer messages handled</li>
-    <li>Offers negotiated &mdash; you approve the price</li>
+    <li>Up to 12 photos edited and arranged to sell</li>
+    <li>Listing written and posted for you</li>
+    <li>Every buyer message answered for you</li>
+    <li>Lowballs screened, real offers negotiated</li>
+    <li>You approve the final price</li>
    </ul>
    <a class="btn ghost" href="order.html?pkg=basic">Choose Basic</a>
   </div>
   <div class="card price featured">
-   <span class="badge">Most popular</span>
-   <h3>Premium</h3><div class="amt">$60</div><div class="sub">Everything in Basic, plus the price research.</div>
+   <span class="badge">Best value</span>
+   <h3>Premium</h3><div class="amt">$60</div><div class="sub">For sellers who want the asking price backed by research.</div>
    <ul>
     <li>Everything in Basic</li>
     <li>Up to 25 photos</li>
-    <li>Price research + suggested asking price</li>
-    <li>Day-7 refresh if it hasn&apos;t sold</li>
-    <li>Priority &mdash; we start within 24 hours</li>
+    <li>Market price research and a suggested asking price</li>
+    <li>Day 7 refresh if it has not sold</li>
+    <li>Priority start within 24 hours</li>
    </ul>
    <a class="btn ghost" href="order.html?pkg=premium">Choose Premium</a>
   </div>
@@ -239,42 +283,78 @@ footer .flinks a:hover{color:var(--white)}
    <tr><td>Extra photos</td><td>$2 each</td></tr>
   </table>
  </div>
- <p class="fine">Pay by Zelle on the booking page (card coming soon). We start once we have your photos, details and payment.</p>
+ <div class="math">
+  <div><b>$40</b><span>On an $8,000 car, Basic is 0.5% of the sale. A 5% commission on that same car would be $400.</span></div>
+  <div><b>1 meeting</b><span>That is your part at the end: meet the buyer, verify payment, sign the title.</span></div>
+  <div><b>$0 commission</b><span>The sale price you approve is the sale price you keep, minus only the flat fee you already paid.</span></div>
+ </div>
+ <p class="fine">Pay by Zelle on the booking page. We start once we have your photos, details and payment. Premium can be split $30 now and $30 on delivery.</p>
 </div></section>
 
 <section id="dealers"><div class="wrap">
  <div class="sec-head">
  <div class="kicker">For dealers &amp; flippers</div>
- <h2>Sell more cars, answer fewer messages.</h2>
- <p class="lead">You list cars every week. We run the listings — every car, every week — for one flat monthly fee.</p>
+ <h2>Your lot keeps moving. Your inbox stops eating your day.</h2>
+ <p class="lead">List the cars. We handle the photos, ads, buyer messages and offers for every one of them, for one flat monthly fee.</p>
  </div>
  <div class="card price featured" style="max-width:560px">
   <span class="badge">New</span>
-  <h3>Dealer</h3><div class="amt">$200<span style="font-size:1rem;color:var(--muted)"> /month</span></div><div class="sub">Your listings, handled. Cancel anytime.</div>
+  <h3>Dealer</h3><div class="amt">$200<span style="font-size:1rem;color:var(--muted)"> /month</span></div><div class="sub">Every car you list, handled. Cancel anytime.</div>
   <ul>
    <li>Edited photos for every car you list</li>
-   <li>Listings written &amp; posted — Marketplace, Craigslist &amp; OfferUp</li>
+   <li>Listings written and posted on Marketplace, Craigslist and OfferUp</li>
    <li>Buyer messages answered for you</li>
-   <li>Offers negotiated — you approve every price</li>
-   <li>Weekly refresh on cars that haven&apos;t sold</li>
+   <li>Offers negotiated, with your approval on every price</li>
+   <li>Weekly refresh on cars that have not sold</li>
   </ul>
-  <p class="fine">First car free — try it on one car before you subscribe. Monthly billing, no contract.</p>
+  <div class="dealer-math"><span>10 cars listed = $20 a car</span><span>20 cars listed = $10 a car</span><span>First car free</span></div>
+  <p class="fine">Try it on one car free before you subscribe. Monthly billing, no contract. Selling one car only? Basic is $40 and Premium is $60, one time.</p>
   <a class="btn" href="mailto:jarvis-5984@muse.ai?subject=Dealer%20plan">Email us to start</a>
  </div>
  <p class="fine">Or DM us on Instagram <a href="https://www.instagram.com/curb_ready/" target="_blank" rel="noopener">@curb_ready</a>.</p>
 </div></section>
 
 
+<section id="why"><div class="wrap">
+ <div class="sec-head">
+ <div class="kicker">Why sellers hand it off</div>
+ <h2>Selling it yourself is free. It just costs your week.</h2>
+ <p class="lead">The listing is the easy part. The messages after it are where private sales eat people alive.</p>
+ </div>
+ <div class="compare">
+  <div class="card diy"><h3>Doing it yourself</h3><ul>
+   <li>Dark, tilted photos that make a good car look rough</li>
+   <li>Writing the ad, guessing at the price, reposting it</li>
+   <li>&quot;Is this available?&quot; at midnight, then silence</li>
+   <li>Half-price offers, trade offers, payment plan requests</li>
+   <li>No-shows after you cleared your afternoon</li>
+   <li>Strangers with your number long after the car is gone</li>
+  </ul></div>
+  <div class="card us"><h3>With Curb Ready</h3><ul>
+   <li>Photos cleaned up honestly, damage still shown</li>
+   <li>Listing written to answer buyers before they ask</li>
+   <li>Messages answered by us, on our time</li>
+   <li>Time wasters screened out before they reach you</li>
+   <li>Real offers brought to you for a yes or no</li>
+   <li>One meeting at the end, at a price you approved</li>
+  </ul></div>
+ </div>
+ <div class="youdo">
+  <div class="card"><h3>What you do</h3><p>Wash the car if you can. Send phone photos and the basics: miles, title status, known issues, asking price if you have one. Approve or pass on offers. Meet the buyer once.</p></div>
+  <div class="card"><h3>What we do</h3><p>Edit and order the photos, write and post the listing, answer buyers, screen lowballs, negotiate, schedule the handoff and refresh the listing if it goes stale.</p></div>
+ </div>
+</div></section>
+
 <section id="how"><div class="wrap">
  <div class="sec-head">
  <div class="kicker">How it works</div>
  <h2>Three steps. That&apos;s it.</h2>
- <p class="lead">No photoshoot. No writing. No strangers blowing up your phone.</p>
+ <p class="lead">No photoshoot to book. No ad to write. No strangers blowing up your phone.</p>
  </div>
  <div class="grid steps">
-  <div class="card step"><div class="num">1</div><h3>Book &amp; send your car</h3><p>Pick a package, pay by Zelle, then send your photos and car details with your order number.</p></div>
-  <div class="card step"><div class="num">2</div><h3>We handle everything</h3><p>Photos edited, listing posted, buyers answered, offers negotiated. Done for you.</p></div>
-  <div class="card step"><div class="num">3</div><h3>You hand over the keys</h3><p>Meet the buyer for the final handoff &mdash; at a price you approved.</p></div>
+  <div class="card step"><div class="num">1</div><h3>Book &amp; send your car</h3><p>Pick Basic for $40 or Premium for $60, pay by Zelle, then send your photos and details with your order number. Dealers start with a free first car.</p></div>
+  <div class="card step"><div class="num">2</div><h3>We handle everything</h3><p>We edit, post, answer and negotiate. You only hear from us when there is a real offer or a decision that is yours to make.</p></div>
+  <div class="card step"><div class="num">3</div><h3>You hand over the keys</h3><p>Meet the buyer once, verify payment at the bank, sign the title. Done.</p></div>
  </div>
 </div></section>
 
@@ -300,8 +380,8 @@ footer .flinks a:hover{color:var(--white)}
 
 <section class="contact" id="contact"><div class="wrap">
  <div class="kicker">Get started</div>
- <h2>Ready to sell?</h2>
- <p class="lead">Two minutes to book. We take it from there.</p>
+ <h2>Stop answering &quot;is this available?&quot;</h2>
+ <p class="lead">Book in about two minutes. Basic $40, Premium $60, dealers $200 a month with the first car free. We take it from there.</p>
  <a class="btn" href="order.html">Get started</a>
  <span class="mail">or email <a href="mailto:jarvis-5984@muse.ai">jarvis-5984@muse.ai</a> &middot; DM us on Instagram <a href="https://www.instagram.com/curb_ready/" target="_blank" rel="noopener">@curb_ready</a></span>
 </div></section>
@@ -343,6 +423,7 @@ footer .flinks a:hover{color:var(--white)}
  <h2>Questions</h2>
  <p class="lead">Still unsure? Email us and we&apos;ll help.</p>
  </div>
+ <details><summary>Why not just list it myself for free?</summary><div class="ans">You can, and plenty of people do. You are paying us to take the part that wears sellers down: photos that undersell the car, a listing that invites the wrong questions, and days of messages from people who were never going to buy. If your time is worth more than $40 to $60, or you just do not want strangers in your inbox, that is the trade.</div></details>
  <details><summary>Do you take my car, keys or title?</summary><div class="ans">Never. You stay the seller of record the whole time. Your car stays in your driveway — we only handle the listing, the buyers and the negotiation. You meet the buyer once, for the handoff, at a price you approved.</div></details>
  <details><summary>What do you do with my VIN?</summary><div class="ans">Price research and listing details only — year, trim, options, market value. Your VIN is never posted publicly in the ad.</div></details>
  <details><summary>When do you start?</summary><div class="ans">Once we have your photos, car details, and payment. If photos are too dark or blurry to fix, we&apos;ll ask for reshoots.</div></details>
@@ -368,7 +449,7 @@ footer .flinks a:hover{color:var(--white)}
  </div>
  <span style="max-width:420px">No guarantee of sale. We handle your listing, buyers and negotiation &mdash; the final price is always yours to approve. Your details are only used to run your sale: never sold, never shared beyond your listing.</span>
 </div></footer>
-<div class="stickycta"><span><b>$40 flat.</b> No commission.</span><a class="btn" href="order.html">Get started</a></div>
+<div class="stickycta"><span><b>$40 flat.</b> We answer the buyers.</span><a class="btn" href="order.html">Get started</a></div>
 <script>
 /* --- sticky CTA: stay hidden while the hero (with its own CTAs) is on screen --- */
 (function(){
