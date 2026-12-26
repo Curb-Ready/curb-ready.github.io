@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Submit a car | Curb Ready</title>
-<meta name="description" content="Submit a car to Curb Ready — photos and details in one go, no payment needed here. One car per submission. We handle the listing, buyers and negotiation.">
+<meta name="description" content="Submit a car to Curb Ready — photos and details in one go, no payment needed here. One car per submission. We handle the photos, the listing and the messages. You approve every offer.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://curb-ready.github.io/submit.html">
 <meta name="theme-color" content="#070b14">
@@ -144,12 +144,13 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 <header class="hero"><div class="wrap">
  <div class="kicker">Submit a car</div>
  <h1>One car, one form.</h1>
- <p>Photos and details in one go — no payment needed here. Send one form per car and we&apos;ll handle the listing, the buyers and the negotiation. We&apos;ll text or email you to confirm it&apos;s in.</p>
+ <p>Photos and details in one go — no payment needed here. Send one form per car and we&apos;ll handle the photos, the listing and the messages. You decide on every offer. We&apos;ll text or email you to confirm it&apos;s in.</p>
  <div class="chips">
   <span class="chip"><i>&#10003;</i> No payment here</span>
   <span class="chip"><i>&#10003;</i> One car per form</span>
   <span class="chip"><i>&#10003;</i> We confirm by text or email</span>
  </div>
+ <p class="fine">For dealer-plan cars ($200/month, first car free) and cars already set up with us. Listing one car yourself? <a href="order.html">Book Basic $40 or Premium $60</a>.</p>
 </div></header>
 
 <section><div class="wrap">
@@ -204,7 +205,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
   <div class="frow">
    <div class="filebox">
     <input type="file" id="f-photos" name="attachment" accept="image/*" multiple>
-    <div class="filelist" id="file-list">Phone photos are fine — exterior, interior, engine bay, and close-ups of any damage. Up to 10 photos, 10MB total.</div>
+    <div class="filelist" id="file-list">Phone photos are fine — exterior, interior, engine bay, and close-ups of any damage. Up to 25 photos.</div>
    </div>
   </div>
 
@@ -217,7 +218,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 
   <div class="formerr" id="form-err"></div>
   <div style="margin-top:24px"><button type="submit" class="btn" id="submit-btn" style="width:100%">Send this car</button></div>
-  <p class="fine">Your details are only used to run your sale — never sold, never shared beyond your listing. Your VIN is never posted publicly. One car per form — send another form for your next car.</p>
+  <p class="fine">Curb Ready is a marketing and listing service: you approve every offer and complete the sale. Your details are only used to run your listing — never sold, never shared beyond your listing. Your VIN is never posted publicly. One car per form — send another form for your next car.</p>
  </form>
 
  <div class="mine" id="mine" style="display:none">
@@ -226,7 +227,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
   <p class="fine">Saved in this browser only — it&apos;s how you pull up what you sent.</p>
  </div>
 
- <p class="fine">Questions before you submit? DM us on Instagram <a href="https://www.instagram.com/curb_ready/" target="_blank" rel="noopener">@curb_ready</a> or email <a href="mailto:collinpatterson694@gmail.com">collinpatterson694@gmail.com</a>.</p>
+ <p class="fine">Questions before you submit? DM us on Instagram <a href="https://www.instagram.com/curb_ready/" target="_blank" rel="noopener">@curb_ready</a> or email <a href="mailto:jarvis-5984@muse.ai">jarvis-5984@muse.ai</a>.</p>
 </div></section>
 
 <footer><div class="wrap">
@@ -246,6 +247,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
  </div>
 </div>
 
+<script src="photos.js"></script>
 <script>
 (function(){
   var CHARS='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -322,29 +324,24 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     openGate();
   });
   renderMine();
-  // --- photo list + 10MB total guard (FormSubmit's limit) ---
-  var photos=document.getElementById('f-photos'), flist=document.getElementById('file-list');
-  var MAXTOTAL=10*1024*1024;
-  function fmt(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';}
-  function photoTotal(){var t=0;for(var i=0;i<photos.files.length;i++){t+=photos.files[i].size;}return t;}
-  photos.addEventListener('change',function(){
-    var files=photos.files;
-    if(!files.length){flist.textContent='Phone photos are fine — exterior, interior, engine bay, and close-ups of any damage. Up to 10 photos, 10MB total.';return;}
-    var total=photoTotal(), html='';
-    for(var i=0;i<files.length;i++){html+='<div>'+files[i].name+' — '+fmt(files[i].size)+'</div>';}
-    html+='<div class="'+(total>MAXTOTAL?'over':'')+'">Total: '+fmt(total)+' of 10MB'+(total>MAXTOTAL?' — too big, remove some photos':'')+'</div>';
-    flist.innerHTML=html;
+  // photos: shrunk in the browser to fit the form host's 10MB cap (photos.js)
+  var pics=window.CRPhotos({
+    form:document.getElementById('submit-form'),
+    input:document.getElementById('f-photos'),
+    list:document.getElementById('file-list'),
+    cap:function(){return 25;},
+    help:function(){return 'Phone photos are fine — exterior, interior, engine bay, and close-ups of any damage. Up to 25 photos.';},
+    over:function(n,cap){return 'You picked '+n+' photos. Pick '+cap+' or fewer, and text the rest to 713-351-9285 with your reference number.';}
   });
   // --- submit ---
   var form=document.getElementById('submit-form'), errBox=document.getElementById('form-err');
   function showErr(msg){errBox.textContent=msg;errBox.style.display='block';errBox.scrollIntoView({behavior:'smooth',block:'center'});}
   form.addEventListener('submit',function(e){
     errBox.style.display='none';
-    var total=photoTotal();
-    if(total>MAXTOTAL){e.preventDefault();showErr('Your photos add up to more than 10MB — please remove some and try again.');return;}
-    if(photos.files.length>10){e.preventDefault();showErr('Please send no more than 10 photos here — the rest can go by text to 713-351-9285 with your reference number.');return;}
     var em=emailField.value.trim();
     if(!validEmail(em)){e.preventDefault();showErr('Add your email so we can reach you about this car.');return;}
+    var bad=pics.prepare();
+    if(bad){e.preventDefault();showErr(bad);return;}
     store(EMAIL_KEY,em);
     var ref=newRef();
     var nm=document.getElementById('f-name').value.trim();

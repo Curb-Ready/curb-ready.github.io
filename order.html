@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book your listing | Curb Ready</title>
-<meta name="description" content="Book Curb Ready: pick Basic ($40) or Premium ($60), pay by Zelle, get your order number and receipt, then send your car details and photos.">
+<meta name="description" content="Book Curb Ready: pick Basic ($40) or Premium ($60), or ask about the $200/month dealer plan, pay by Zelle, get your order number and receipt, then send your car details and photos.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://curb-ready.github.io/order.html">
 <meta name="theme-color" content="#070b14">
@@ -182,8 +182,8 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
  <p class="lead">Tap one to select it.</p>
  <div class="pkgs">
   <button type="button" class="pkg" id="pkg-basic" data-pkg="Basic" data-amt="40">
-   <h3>Basic</h3><div class="amt">$40</div><div class="sub">Paid upfront. We run your sale — you meet the buyer.</div>
-   <ul><li>Up to 12 edited photos</li><li>Listing written &amp; posted for you</li><li>Buyer messages &amp; offers handled</li></ul>
+   <h3>Basic</h3><div class="amt">$40</div><div class="sub">Paid upfront. We run the listing, you complete the sale.</div>
+   <ul><li>Up to 12 edited photos</li><li>Listing written &amp; posted for you</li><li>Buyer messages answered, offers sent to you</li></ul>
    <div class="pick">Select Basic</div>
   </button>
   <button type="button" class="pkg" id="pkg-premium" data-pkg="Premium" data-amt="60">
@@ -191,6 +191,11 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
    <ul><li>Everything in Basic, priority handling</li><li>Up to 25 photos</li><li>Price research + suggested asking price</li></ul>
    <div class="pick">Select Premium</div>
   </button>
+ </div>
+ <div style="margin-top:20px;background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:20px 22px">
+  <strong>Sell more than one car? Dealer plan: $200/month flat.</strong>
+  <p style="color:var(--muted);font-size:.93rem;margin:6px 0 12px">Every car you list: photos edited, listing written and posted, buyer messages answered. First car free, cancel anytime. One car only? $40 Basic or $60 Premium.</p>
+  <a href="mailto:jarvis-5984@muse.ai?subject=Dealer%20plan">Email us to start</a> &middot; <a href="./#dealers">See the dealer plan</a>
  </div>
 </div></section>
 
@@ -283,12 +288,12 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
   <div class="frow">
    <div class="filebox">
     <input type="file" id="f-photos" name="attachment" accept="image/*" multiple>
-    <div class="filelist" id="file-list">Phone photos are fine — exterior, interior, engine bay, and close-ups of any damage. Up to 10 photos, 10MB total.</div>
+    <div class="filelist" id="file-list">Phone photos are fine — exterior, interior, engine bay, and close-ups of any damage. Basic includes 12 photos, Premium includes 25.</div>
    </div>
   </div>
 
   <h3>What do you want to hear about?</h3>
-  <p class="lead" style="margin-bottom:14px">Tell us which buyer messages are worth interrupting you for. Anything you don&apos;t check, we handle quietly on your behalf — nothing is ever accepted without your approval.</p>
+  <p class="lead" style="margin-bottom:14px">Tell us which buyer messages are worth interrupting you for. We answer the rest using what you gave us. Nothing is ever accepted without your approval.</p>
   <div class="prefbox">
    <label class="check"><input type="checkbox" id="n-trade" name="notify_trade_offers" value="yes"><span><b>Trade offers</b><span class="sub">Someone offers to swap their car for yours instead of paying cash.</span></span></label>
    <label class="check"><input type="checkbox" id="n-close" name="notify_close_offers" value="yes" checked><span><b>Offers close to my asking price</b><span class="sub">Only bother me when an offer is near what I&apos;m asking for.</span>
@@ -307,7 +312,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 
   <div class="formerr" id="form-err"></div>
   <div style="margin-top:24px"><button type="submit" class="btn" id="submit-btn" style="width:100%">Send my order</button></div>
-  <p class="fine">Your details are only used to run your sale — never sold, never shared beyond your listing. Your VIN is never posted publicly.</p>
+  <p class="fine">Curb Ready is a marketing and listing service: you approve every offer and complete the sale. Your details are only used to run your listing — never sold, never shared beyond your listing. Your VIN is never posted publicly.</p>
  </form>
 
  <div class="later"><b>Rather do it later?</b> No problem. Text or email your details and photos any time — just include your order number <b id="ord-num-3">CR-······</b>:<br>
@@ -320,6 +325,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
  <div>Houston, TX &middot; <a href="./">Back to home</a></div>
 </div></footer>
 
+<script src="photos.js"></script>
 <script>
 (function(){
   var CHARS='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -331,6 +337,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     try{localStorage.setItem('cr-ord',ord);}catch(e){}
   }
   var pkg='Basic', amt=40;
+  var pics=null;
   function render(){
     document.getElementById('ord-num').textContent=ord;
     document.getElementById('ord-num-2').textContent=ord;
@@ -349,6 +356,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     var od=document.getElementById('f-ord-display'); if(od){od.textContent=ord;}
     var pd=document.getElementById('f-pkg-display'); if(pd){pd.textContent=pkg+' — $'+amt;}
     var ok=document.getElementById('ok-ord'); if(ok){ok.textContent=ord;}
+    if(pics){pics.refresh();}
   }
   document.getElementById('ord-date').textContent=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
   document.querySelectorAll('.pkg').forEach(function(b){
@@ -401,24 +409,17 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
   var closeBox=document.getElementById('n-close'), within=document.getElementById('n-within');
   function syncWithin(){within.disabled=!closeBox.checked;}
   closeBox.addEventListener('change',syncWithin); syncWithin();
-  // photo list + 10MB total guard (FormSubmit's limit)
-  var photos=document.getElementById('f-photos'), flist=document.getElementById('file-list');
-  var MAXTOTAL=10*1024*1024;
-  function fmt(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';}
-  function photoTotal(){var t=0;for(var i=0;i<photos.files.length;i++){t+=photos.files[i].size;}return t;}
-  photos.addEventListener('change',function(){
-    var files=photos.files;
-    if(!files.length){flist.textContent='Phone photos are fine — exterior, interior, engine bay, and close-ups of any damage. Up to 10 photos, 10MB total.';return;}
-    var total=photoTotal(), html='';
-    for(var i=0;i<files.length;i++){html+='<div>'+files[i].name+' — '+fmt(files[i].size)+'</div>';}
-    html+='<div class="'+(total>MAXTOTAL?'over':'')+'">Total: '+fmt(total)+' of 10MB'+(total>MAXTOTAL?' — too big, remove some photos':'')+'</div>';
-    flist.innerHTML=html;
+  // photos: shrunk in the browser to fit the form host's 10MB cap (photos.js)
+  pics=window.CRPhotos({
+    form:document.getElementById('order-form'),
+    input:document.getElementById('f-photos'),
+    list:document.getElementById('file-list'),
+    cap:function(){return pkg==='Premium'?25:12;},
+    help:function(){return 'Phone photos are fine — exterior, interior, engine bay, and close-ups of any damage. '+(pkg==='Premium'?'Premium includes up to 25 photos.':'Basic includes up to 12 photos (Premium: 25).');},
+    over:function(n,cap){return 'You picked '+n+' photos and '+pkg+' includes '+cap+'. Pick '+cap+' or fewer'+(pkg==='Basic'?', switch to Premium for 25,':'')+' or text the extras to 713-351-9285 with your order number ($2 each).';}
   });
   form.addEventListener('submit',function(e){
     errBox.style.display='none';
-    var total=photoTotal();
-    if(total>MAXTOTAL){e.preventDefault();showErr('Your photos add up to more than 10MB — please remove some and try again.');return;}
-    if(photos.files.length>10){e.preventDefault();showErr('Please send no more than 10 photos here — the rest can go by text to 713-351-9285 with your order number.');return;}
     // build the notification summary line (one clean row in the inbox email)
     var parts=[];
     parts.push('Trade offers: '+(document.getElementById('n-trade').checked?'yes':'no'));
@@ -431,6 +432,8 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     document.getElementById('f-notify-summary').value=parts.join(' | ');
     var nm=document.getElementById('f-name').value.trim();
     document.getElementById('fs-subject').value='Curb Ready order '+ord+' — '+nm+' ('+pkg+' $'+amt+')';
+    var bad=pics.prepare();
+    if(bad){e.preventDefault();showErr(bad);return;}
   });
   // after FormSubmit sends the customer back (?sent=1), swap the form for a confirmation
   if(q.get('sent')==='1'){
